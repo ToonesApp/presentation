@@ -1,0 +1,213 @@
+﻿<!doctype html>
+<!--
+  HOW TO EDIT (first draft skeleton)
+  - Each slide is one <section class="slide"> below, labelled with a comment (1 · TITLE, 2 · HOOK, ...).
+  - Change any words between the tags. Keep the tags themselves.
+  - class="enter"      : appears when the slide opens.
+  - data-step="1", "2" : appears on the 1st, 2nd click. Delete the attribute to show it right away.
+  - <svg class="toonie" data-color="moss" ...> draws a character. Colors: moss ima sol tomo ned pip.
+  - <div class="logo"><img src="logos/vite.svg"><span>Vite</span></div> shows a tech logo (files in logos/).
+  - Anything in [brackets] is a placeholder to confirm or replace.
+  - Talk length: deck.js top.  Colors and text sizes: top of styles.css.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOONES · Final Presentation · CS 450</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <svg id="stars" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+
+  <!-- 1 · TITLE -->
+  <section class="slide" id="s-title">
+    <div class="title-col">
+      <h1 data-split="chars">TOONES</h1>
+      <p class="subtitle enter">An audio-first social map</p>
+      <p class="lede enter">Hear what you're missing.</p>
+    </div>
+    <div class="title-crew enter">
+      <svg class="toonie" data-color="moss" data-w="240" data-h="150" data-face="happy"></svg>
+      <svg class="toonie" data-color="ima" data-w="140" data-h="200"></svg>
+      <svg class="toonie" data-color="tomo" data-w="200" data-h="320" data-face="happy"></svg>
+      <svg class="toonie" data-color="sol" data-w="130" data-h="190" data-face="oh"></svg>
+    </div>
+  </section>
+
+  <!-- 2 · HOOK -->
+  <section class="slide center" id="s-hook">
+    <h2 data-split="words">Think about the last time a sound<br>got stuck in your head.</h2>
+    <svg class="wave" viewBox="0 0 1500 220"></svg>
+  </section>
+
+  <!-- 3 · PROBLEM -->
+  <section class="slide" id="s-problem">
+    <h2 class="enter">We have maps for everything.</h2>
+    <div class="chips">
+      <span class="chip pre">Traffic</span>
+      <span class="chip pre">Restaurants</span>
+      <span class="chip pre">Friends</span>
+      <span class="chip pre">Weather</span>
+    </div>
+    <div class="banner" data-step="1" data-annot="underline" data-annot-target="#nobody" data-annot-color="cream">But nobody has mapped <b id="nobody">what a place sounds like.</b></div>
+  </section>
+
+  <!-- 4 · TEAM -->
+  <section class="slide" id="s-team">
+    <h2 class="enter">The team</h2>
+    <div class="cards four flip">
+      <div class="card pre">
+        <svg class="toonie" data-color="tomo" data-w="120" data-h="150" data-face="happy"></svg>
+        <h3>Rahul</h3><p class="role">The Captain</p>
+      </div>
+      <div class="card pre">
+        <svg class="toonie" data-color="ima" data-w="120" data-h="150"></svg>
+        <h3>Binayak</h3><p class="role">The Engine</p>
+      </div>
+      <div class="card pre">
+        <svg class="toonie" data-color="moss" data-w="150" data-h="110" data-face="happy"></svg>
+        <h3>Pranish</h3><p class="role">The Mapmaker</p>
+      </div>
+      <div class="card pre">
+        <svg class="toonie" data-color="sol" data-w="120" data-h="150" data-face="oh"></svg>
+        <h3>Anuj</h3><p class="role">Mission Control</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · WHAT IS TOONES -->
+  <section class="slide" id="s-what">
+    <h2 class="enter">Record. Pin. Listen.</h2>
+    <div class="cards three">
+      <div class="card enter"><svg class="toonie" data-color="tomo" data-w="110" data-h="140" data-face="oh"></svg><h3>Record</h3></div>
+      <div class="card enter"><svg class="toonie" data-color="moss" data-w="150" data-h="100" data-face="happy"></svg><h3>Pin</h3></div>
+      <div class="card enter"><svg class="toonie" data-color="sol" data-w="110" data-h="140" data-face="happy"></svg><h3>Listen</h3></div>
+    </div>
+    <div class="banner" data-step="1">Each one is a <b>Toone.</b></div>
+  </section>
+
+  <!-- 6 · DEMO -->
+  <section class="slide" id="s-demo">
+    <h2 class="enter">Let's drop a Toone.</h2>
+    <div class="video-slot enter"><div class="play"></div><span>[demo video]</span></div>
+  </section>
+
+  <!-- 7 · DESIGN -->
+  <section class="slide" id="s-design">
+    <h2 class="enter">A touch of clay.</h2>
+    <div class="two-col">
+      <div class="panel enter">
+        <div class="swatches">
+          <span style="--c:#0C1226"></span><span style="--c:#1E2A4C"></span><span style="--c:#FFF8F4"></span>
+          <span style="--c:#C45C3E"></span><span style="--c:#F0A58A"></span>
+        </div>
+        <button class="clay-btn interactive">Press me</button>
+      </div>
+      <div class="panel enter">
+        <div class="crew-row">
+          <svg class="toonie" data-color="moss" data-w="110" data-h="80" data-face="happy" data-label="Moss"></svg>
+          <svg class="toonie" data-color="ima" data-w="70" data-h="100" data-label="Ima"></svg>
+          <svg class="toonie" data-color="sol" data-w="70" data-h="95" data-face="oh" data-label="Sol"></svg>
+          <svg class="toonie" data-color="tomo" data-w="90" data-h="140" data-face="happy" data-label="Tomo"></svg>
+          <svg class="toonie" data-color="ned" data-w="80" data-h="100" data-label="Ned"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · ARCHITECTURE -->
+  <section class="slide" id="s-arch">
+    <h2 class="enter">How it fits together.</h2>
+    <div class="arch">
+      <div class="box enter">
+        <h3>Frontend</h3>
+        <div class="logos"><img src="logos/react.svg" alt="React"><img src="logos/vite.svg" alt="Vite"><img src="logos/vercel.svg" alt="Vercel"></div>
+      </div>
+      <div class="arrow"></div>
+      <div class="box enter">
+        <h3>API</h3>
+        <div class="logos"><img src="logos/nodedotjs.svg" alt="Node.js"><img src="logos/express.svg" alt="Express"><img src="logos/render.svg" alt="Render"></div>
+      </div>
+      <div class="arrow"></div>
+      <div class="box enter">
+        <h3>Database</h3>
+        <div class="logos"><img src="logos/mongodb.svg" alt="MongoDB"><img src="logos/mongoose.svg" alt="Mongoose"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · TECH STACK -->
+  <section class="slide" id="s-stack">
+    <h2 class="enter">Built with</h2>
+    <div class="logo-grid">
+      <div class="logo pre"><img src="logos/typescript.svg" alt=""><span>TypeScript</span></div>
+      <div class="logo pre"><img src="logos/react.svg" alt=""><span>React</span></div>
+      <div class="logo pre"><img src="logos/vite.svg" alt=""><span>Vite</span></div>
+      <div class="logo pre"><img src="logos/maplibre.svg" alt=""><span>MapLibre</span></div>
+      <div class="logo pre"><img src="logos/d3.svg" alt=""><span>D3</span></div>
+      <div class="logo pre"><img src="logos/nodedotjs.svg" alt=""><span>Node.js</span></div>
+      <div class="logo pre"><img src="logos/express.svg" alt=""><span>Express</span></div>
+      <div class="logo pre"><img src="logos/mongodb.svg" alt=""><span>MongoDB</span></div>
+      <div class="logo pre"><img src="logos/jsonwebtokens.svg" alt=""><span>JWT</span></div>
+      <div class="logo pre"><img src="logos/google.svg" alt=""><span>Google Sign-In</span></div>
+      <div class="logo pre"><img src="logos/vitest.svg" alt=""><span>Vitest</span></div>
+      <div class="logo pre"><img src="logos/githubactions.svg" alt=""><span>GitHub Actions</span></div>
+    </div>
+  </section>
+
+  <!-- 10 · TESTING & DEPLOYMENT -->
+  <section class="slide" id="s-ship">
+    <h2 class="enter">From a laptop to the globe.</h2>
+    <div class="pipeline">
+      <div class="pstep enter"><img src="logos/git.svg" alt=""><span>Branch</span></div>
+      <div class="arrow"></div>
+      <div class="pstep enter"><img src="logos/github.svg" alt=""><span>Pull request</span></div>
+      <div class="arrow"></div>
+      <div class="pstep enter"><img src="logos/githubactions.svg" alt=""><span>CI tests</span></div>
+      <div class="arrow"></div>
+      <div class="pstep enter"><div class="pair"><img src="logos/vercel.svg" alt=""><img src="logos/render.svg" alt=""></div><span>Live</span></div>
+    </div>
+  </section>
+
+  <!-- 11 · LESSONS -->
+  <section class="slide" id="s-lessons">
+    <h2 class="enter">What we learned</h2>
+    <div class="cards three">
+      <div class="card enter"><div class="lesson-n">01</div><h3>[Lesson]</h3></div>
+      <div class="card enter"><div class="lesson-n">02</div><h3>[Lesson]</h3></div>
+      <div class="card enter"><div class="lesson-n">03</div><h3>[Lesson]</h3></div>
+    </div>
+  </section>
+
+  <!-- 12 · THANK YOU -->
+  <section class="slide center" id="s-end">
+    <h2 data-split="words">Every place has a voice.<br><span class="accent">Toones lets you leave yours.</span></h2>
+    <a class="clay-btn enter" href="https://toones.vercel.app" target="_blank" rel="noopener">toones.vercel.app</a>
+    <div class="end-crew enter">
+      <svg class="toonie" data-color="moss" data-w="130" data-h="90" data-face="happy"></svg>
+      <svg class="toonie" data-color="ima" data-w="80" data-h="115"></svg>
+      <svg class="toonie" data-color="sol" data-w="80" data-h="110" data-face="oh"></svg>
+      <svg class="toonie" data-color="tomo" data-w="110" data-h="170" data-face="happy"></svg>
+      <svg class="toonie" data-color="ned" data-w="90" data-h="115"></svg>
+      <svg class="toonie" data-color="pip" data-w="75" data-h="80" data-face="happy"></svg>
+    </div>
+  </section>
+
+  <svg id="progress"></svg>
+  <div id="timer"></div>
+  <div id="help">→ / click: next · ←: back · F: fullscreen · T: timer · B: blank · C: confetti</div>
+  <div id="blank"></div>
+</div>
+
+<script src="vendor/anime.min.js"></script>
+<script src="vendor/rough.js"></script>
+<script src="vendor/confetti.browser.min.js"></script>
+<script src="vendor/splitting.min.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
