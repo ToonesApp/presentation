@@ -403,10 +403,6 @@ hooks['s-game'] = {
   },
 };
 
-hooks['s-security'] = {
-  enter(s) { springIn($$('.sec', s), { start: 300, gap: 100 }); },
-};
-
 hooks['s-demo'] = {
   enter(s) { anime({ targets: $('.play', s), scale: [0, 1], rotate: [-90, 0], duration: 1100, easing: 'spring(1, 70, 9, 0)' }); },
 };
@@ -479,6 +475,10 @@ hooks['s-ship'] = {
     };
     later(() => { run(); every(run, 6000); }, 1400);
   },
+};
+
+hooks['s-security'] = {
+  enter(s) { later(() => dropPin(s, $$('svg.toonie', s)[2]), 1300); },
 };
 
 hooks['s-lessons'] = {
