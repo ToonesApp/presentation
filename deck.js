@@ -9,9 +9,6 @@ const C = {
   ink: '#EAF0FA', muted: '#A5B2C6', field: '#10172B', accent: '#F0A58A',
   terracotta: '#C45C3E', cream: '#FFF8F4', mint: '#8FD1A8', face: '#1B2430',
 };
-const TOONIE_COLORS = {
-  moss: '#2F6A4A', ima: '#2A5F7A', sol: '#D4A030', tomo: '#C45C3E', ned: '#7A5424', pip: '#3D4A58',
-};
 const CONFETTI = ['#C45C3E', '#F0A58A', '#FFF8F4', '#8FD1A8', '#D4A030', '#6E9BE0'];
 const NOTE_COLORS = [C.accent, C.cream, C.mint, '#F2C46B', '#9DBCE8'];
 const NS = 'http://www.w3.org/2000/svg';
@@ -36,9 +33,7 @@ function el(tag, attrs = {}, parent) {
   if (parent) parent.appendChild(e);
   return e;
 }
-const hex2rgb = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
-const rgb2hex = c => '#' + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
-const mix = (a, b, t) => { const A = hex2rgb(a), B = hex2rgb(b); return rgb2hex(A.map((v, i) => v + (B[i] - v) * t)); };
+const mix = mixColor;
 let seed = 7;
 const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -141,59 +136,12 @@ function ripple(s, x, y, { color = C.accent, r = 110, rings = 3 } = {}) {
   }
 }
 
-/* ---------- toonies ---------- */
-let gradId = 0;
-function drawToonie(svg) {
-  const w = +svg.dataset.w || 100, h = +svg.dataset.h || 120;
-  const color = TOONIE_COLORS[svg.dataset.color] || svg.dataset.color || TOONIE_COLORS.tomo;
-  const face = svg.dataset.face || 'look';
-  const label = svg.dataset.label;
-  const r = w / 2, ry = Math.min(r, h - 6), armR = Math.max(7, w * 0.09);
-  const padX = armR * 2, top = h + 14, bottom = 12 + (label ? 46 : 0);
-  svg.setAttribute('viewBox', `${-r - padX} ${-top} ${w + padX * 2} ${top + bottom}`);
-  svg.setAttribute('width', w + padX * 2);
-  svg.setAttribute('height', top + bottom);
-  svg.setAttribute('preserveAspectRatio', 'xMidYMax meet');
-
-  const id = `tg${gradId++}`;
-  const g = el('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }, el('defs', {}, svg));
-  el('stop', { offset: '0', 'stop-color': mix(color, '#ffffff', 0.12) }, g);
-  el('stop', { offset: '1', 'stop-color': mix(color, '#000000', 0.22) }, g);
-
-  el('ellipse', { cx: 0, cy: 2, rx: r * 0.95, ry: 6, fill: 'rgba(0,0,0,.3)', class: 'shadow' }, svg);
-  const jump = el('g', { class: 'jump' }, svg);
-  const bob = el('g', { class: 'bob', style: `animation-delay:${(-Math.random() * 3).toFixed(2)}s` }, jump);
-  const dark = mix(color, '#000000', 0.25);
-  for (const sx of [-1, 1]) el('circle', { cx: sx * (r + armR * 0.35), cy: -h * 0.36, r: armR, fill: dark }, bob);
-  el('path', {
-    d: `M${-r},-6 L${-r},${-(h - ry)} A${r},${ry} 0 0 1 ${r},${-(h - ry)} L${r},-6 Q${r},0 ${r - 6},0 L${-r + 6},0 Q${-r},0 ${-r},-6 Z`,
-    fill: `url(#${id})`,
-  }, bob);
-  el('rect', { x: -r * 0.6, y: -h + ry * 0.28, width: r * 0.38, height: Math.max(5, h * 0.035), rx: 4, fill: '#fff', opacity: 0.25 }, bob);
-
-  const fy = -h + Math.min(h * 0.45, ry * 0.85);
-  const ex = Math.max(10, Math.min(w * 0.15, 26)), s = Math.max(5, Math.min(w * 0.065, 12));
-  for (const sx of [-1, 1]) el('ellipse', { cx: sx * ex * 1.9, cy: fy + s * 1.7, rx: s * 1.1, ry: s * 0.7, fill: '#fff', opacity: 0.18 }, bob);
-  const eyes = el('g', { class: 'eyes', style: `animation-delay:${(-Math.random() * 5).toFixed(2)}s` }, bob);
-  const stroke = { stroke: C.face, 'stroke-width': Math.max(2.5, s * 0.4), 'stroke-linecap': 'round', fill: 'none' };
-  if (face === 'happy') {
-    for (const sx of [-1, 1]) el('path', { d: `M${sx * ex - s},${fy} Q${sx * ex},${fy - s * 1.5} ${sx * ex + s},${fy}`, ...stroke }, eyes);
-    el('path', { d: `M${-s * 1.3},${fy + s * 1.4} Q0,${fy + s * 3.6} ${s * 1.3},${fy + s * 1.4} Z`, fill: C.face }, bob);
-  } else {
-    for (const sx of [-1, 1]) {
-      const eg = el('g', { class: 'eye', transform: `translate(${sx * ex},${fy})` }, eyes);
-      el('circle', { r: s * 1.15, fill: '#fff', ...(face === 'oh' ? { stroke: C.face, 'stroke-width': 2.5 } : {}) }, eg);
-      el('circle', { class: 'pupil', r: s * 0.62, fill: C.face, 'data-max': s * 0.4 }, eg);
-    }
-    if (face === 'oh') el('ellipse', { cx: 0, cy: fy + s * 2.2, rx: s * 0.45, ry: s * 0.65, fill: C.face }, bob);
-    else el('path', { d: `M${-s * 0.8},${fy + s * 1.8} Q0,${fy + s * 2.7} ${s * 0.8},${fy + s * 1.8}`, ...stroke }, bob);
-  }
-  if (label) { const t = el('text', { x: 0, y: 40, class: 'tlabel' }, svg); t.textContent = label; }
-
+/* ---------- toonies (drawn by toonie.js) ---------- */
+$$('svg.toonie').forEach(svg => {
+  drawToonie(svg);
   svg.classList.add('interactive');
   svg.addEventListener('click', () => sing(svg));
-}
-$$('svg.toonie').forEach(drawToonie);
+});
 
 /* Squash, stretch, land. */
 function hop(svg, height = 42, delay = 0) {
@@ -238,7 +186,15 @@ function rise(targets, start = 0, gap = 110) {
   });
 }
 
+function countUp(els) {
+  els.forEach((e, i) => {
+    const v = { n: 0 };
+    anime({ targets: v, n: +e.dataset.to, round: 1, duration: 1400, delay: i * 120, easing: 'easeOutExpo', update: () => { e.textContent = v.n; } });
+  });
+}
+
 function resetSlide(s) {
+  $$('.count', s).forEach(c => { c.textContent = '0'; });
   $$('.enter, [data-step], .pre, .char, .word', s).forEach(e => { anime.remove(e); e.style.opacity = ''; e.style.transform = ''; });
   $$('.enter, [data-step], .pre, [data-split="chars"] .char, [data-split="words"] .word', s).forEach(e => { e.style.opacity = 0; });
   $$('.lit', s).forEach(e => e.classList.remove('lit'));
@@ -248,6 +204,7 @@ function resetSlide(s) {
 function reveal(s, k) {
   const els = $$(`[data-step="${k}"]`, s);
   rise(els);
+  later(() => countUp(els.flatMap(e => (e.classList.contains('count') ? [e] : $$('.count', e)))), 200);
   els.filter(e => e.dataset.annot).forEach(e => later(() => {
     const tgts = e.dataset.annotTarget ? $$(e.dataset.annotTarget, s) : [e];
     tgts.forEach(t => annotate(t, { type: e.dataset.annot, color: C[e.dataset.annotColor] || C.accent }));
@@ -256,13 +213,14 @@ function reveal(s, k) {
 
 function go(i) {
   i = Math.max(0, Math.min(slides.length - 1, i));
-  if (cur >= 0) slides[cur].classList.remove('active');
+  if (cur >= 0) { slides[cur].classList.remove('active'); hooks[slides[cur].id]?.leave?.(slides[cur]); }
   clearTimers();
   cur = i; step = 0;
   const s = slides[i];
   resetSlide(s);
   s.classList.add('active');
   rise($$('.enter', s), 100);
+  later(() => countUp($$('.count', s).filter(c => !c.closest('[data-step]'))), 500);
   hooks[s.id]?.enter?.(s);
   const crew = $$('svg.toonie', s);
   if (crew.length && !hooks[s.id]?.quiet) later(() => every(() => sing(pick(crew)), 2200), 1800);
@@ -381,8 +339,76 @@ function dropPin(s, toonie) {
   });
 }
 
+const trailer = $('#s-trailer video');
+trailer.addEventListener('click', () => (trailer.paused ? trailer.play() : trailer.pause()));
+hooks['s-trailer'] = {
+  enter(s) {
+    anime({ targets: $('.video-frame', s), scale: [0.92, 1], duration: 1200, easing: 'easeOutElastic(1, .6)' });
+    trailer.currentTime = 0;
+    later(() => trailer.play().catch(() => {}), 600);
+  },
+  leave() { trailer.pause(); },
+};
+
+hooks['s-inside'] = {
+  enter(s) { springIn($$('.stat', s), { start: 250, gap: 90 }); },
+};
+
+hooks['s-ai'] = {
+  enter(s) {
+    const svg = $('.ai-head svg', s);
+    svg.innerHTML = '';
+    const n = 30, bars = [...Array(n)].map((_, i) => el('rect', { x: i * 10 + 2.5, width: 5, rx: 2.5, fill: C.accent }, svg));
+    const t0 = performance.now();
+    (function frame(now) {
+      if (!isActive(s)) return;
+      const t = (now - t0) / 1000, live = Math.max(0.08, 1 - Math.max(0, (t - 2.6) / 0.4));
+      bars.forEach((b, i) => {
+        const v = Math.abs(Math.sin(t * 3.1 + i * 0.37) * Math.sin(t * 1.3 + i * 0.11) + 0.35 * Math.sin(t * 7 + i));
+        const h = 4 + 52 * v * live;
+        b.setAttribute('y', 30 - h / 2); b.setAttribute('height', h);
+      });
+      requestAnimationFrame(frame);
+    })(t0);
+    $('.ai-row.top', s).classList.remove('won');
+    $$('.fillbar', s).forEach((f, i) => {
+      f.style.width = '0%';
+      anime({ targets: f, width: `${+f.dataset.v * 100}%`, delay: 1100 + i * 140, duration: 1300, easing: 'easeOutCubic' });
+    });
+    later(() => {
+      $('.ai-row.top', s).classList.add('won');
+      springIn([$('.ai-chip', s)]);
+      const c = center(box($('.ai-chip', s)));
+      burst(c.x, c.y, { particleCount: 50, spread: 70, startVelocity: 30 });
+    }, 3000);
+  },
+};
+
+hooks['s-game'] = {
+  enter(s) {
+    springIn($$('.badge', s), { start: 500, gap: 140 });
+    const fill = $('.xp-fill', s), lvl = $('.xp-lvl b', s);
+    fill.style.width = '0%';
+    lvl.textContent = '1';
+    later(() => anime({
+      targets: fill, width: ['0%', '100%'], duration: 1600, easing: 'easeInOutQuad',
+      complete: () => {
+        lvl.textContent = '2';
+        anime({ targets: lvl, scale: [1.8, 1], duration: 700, easing: 'easeOutElastic(1, .5)' });
+        const c = center(box($('.xp-lvl', s)));
+        burst(c.x, c.y, { particleCount: 70, spread: 80 });
+        anime({ targets: fill, width: '12%', delay: 500, duration: 900, easing: 'easeOutCubic' });
+      },
+    }), 900);
+  },
+};
+
+hooks['s-security'] = {
+  enter(s) { springIn($$('.sec', s), { start: 300, gap: 100 }); },
+};
+
 hooks['s-demo'] = {
-  enter(s) { anime({ targets: $('.video-slot', s), scale: [0.92, 1], duration: 1200, easing: 'easeOutElastic(1, .6)' }); },
+  enter(s) { anime({ targets: $('.play', s), scale: [0, 1], rotate: [-90, 0], duration: 1100, easing: 'spring(1, 70, 9, 0)' }); },
 };
 
 hooks['s-design'] = {

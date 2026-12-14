@@ -1,0 +1,303 @@
+<!doctype html>
+<!--
+  TOONES final trailer. Open this file in a browser to preview (click for sound).
+  Render to MP4:  cd video && npm install && npm run render   (see README.md)
+  Scene order and lengths: SCENES at the top of trailer.js.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TOONES · Trailer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  #film {
+    position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center;
+    overflow: hidden; font-family: 'DM Sans', system-ui, sans-serif; color: #EAF0FA; background: #0C1226;
+  }
+  .scene { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .sky { background: radial-gradient(120% 90% at 50% 110%, #1E2A4C, #0C1226 70%); }
+  .navy { background: #18213A; }
+  .terra { background: #C45C3E; }
+  .cream { background: #FFF8F4; color: #1B2430; }
+  .abs { position: absolute; }
+  .fill { position: absolute; inset: 0; }
+  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .accent { color: #F0A58A; }
+  .stars { position: absolute; inset: -40px; width: 2000px; height: 1160px; }
+  .toonie, svg.pin { overflow: visible; flex: none; }
+  .toonie .jump { transform-box: fill-box; transform-origin: 50% 100%; }
+  .label-block {
+    position: absolute; left: 70px; top: 60px; z-index: 5;
+    background: #1B2430; color: #FFF8F4; font: 900 120px/1 'DM Sans'; letter-spacing: -.02em;
+    padding: 22px 40px 28px; transform-origin: left center;
+  }
+  .label-block .accent { color: #F0A58A; }
+
+  /* 1 · open */
+  #s-open h1 { font: 900 150px/1.05 'DM Sans'; letter-spacing: -.03em; margin: 0; }
+  #s-open h1 span { display: inline-block; }
+  #s-open .wave { width: 1500px; height: 240px; margin-top: 50px; }
+
+  /* 2 · out loud */
+  #s-loud .rows { position: absolute; left: -400px; top: -40px; width: 2800px; }
+  #s-loud .row { font: 900 165px/1.0 'DM Sans'; letter-spacing: -.02em; white-space: nowrap; color: transparent; -webkit-text-stroke: 3px rgb(240 165 138 / 45%); }
+  #s-loud .row.solid { color: #C45C3E; -webkit-text-stroke: 0; }
+
+  /* 3 · logo */
+  #s-logo .lockup { position: absolute; left: 0; right: 0; top: 260px; display: flex; align-items: center; justify-content: center; gap: 30px; }
+  #s-logo .pin { width: 190px; height: 190px; overflow: visible; }
+  #s-logo .word { font: 900 250px/1 'DM Sans'; letter-spacing: -.03em; }
+  #s-logo .word span { display: inline-block; }
+  #s-logo .tag { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font: 600 64px 'DM Sans'; color: #F0A58A; }
+  #s-logo .crew { position: absolute; left: 0; right: 0; bottom: -10px; display: flex; justify-content: center; align-items: flex-end; gap: 40px; }
+
+  /* 4 · landing */
+  #s-landing { perspective: 2200px; background: radial-gradient(90% 80% at 50% 100%, #2A3A66, #0C1226 75%); }
+  .browser {
+    position: absolute; left: 210px; top: 90px; width: 1500px; border-radius: 26px; overflow: hidden;
+    background: #F4F6FA; box-shadow: 0 40px 120px rgb(0 0 0 / 55%), 0 0 0 2px rgb(255 255 255 / 10%);
+  }
+  .browser .bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #E7ECF3; }
+  .browser .bar i { width: 16px; height: 16px; border-radius: 50%; background: #C9D1DC; display: block; }
+  .browser .url { margin-left: 30px; flex: 1; max-width: 560px; height: 34px; border-radius: 17px; background: #fff; color: #5A6774; font: 500 20px/34px 'DM Sans'; padding: 0 18px; }
+  .browser img { display: block; width: 1500px; }
+  .cursor { position: absolute; width: 46px; height: 46px; z-index: 3; }
+  .click-ring { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 4px solid #C45C3E; z-index: 2; }
+
+  /* 5 · pins */
+  #s-pins .zoomer { position: absolute; inset: 0; transform-origin: 1421px 414px; }
+  #s-pins .zoomer img { width: 1920px; height: 1080px; display: block; }
+  #s-pins .zoomer svg { position: absolute; inset: 0; }
+  .player {
+    position: absolute; left: 50%; bottom: 80px; width: 820px; margin-left: -410px; z-index: 4;
+    display: flex; align-items: center; gap: 26px; padding: 26px 34px; border-radius: 30px;
+    background: #FFF8F4; color: #1B2430; box-shadow: 0 8px 0 rgb(0 0 0 / 12%), 0 30px 60px rgb(0 0 0 / 30%);
+  }
+  .player .btn { flex: none; width: 84px; height: 84px; border-radius: 50%; background: #1B2430; display: grid; place-items: center; }
+  .player .btn::before { content: ''; width: 10px; height: 30px; border-left: 9px solid #FFF8F4; border-right: 9px solid #FFF8F4; }
+  .player .meta { flex: none; width: 330px; }
+  .player b { display: block; font: 700 32px/1.15 'DM Sans'; }
+  .player small { font: 500 22px 'DM Sans'; color: #5A6774; }
+  .player svg { flex: 1; height: 70px; }
+
+  /* 6 · feed */
+  #s-feed { background: #BA5541; }
+  #s-feed .lines { position: absolute; left: 110px; top: 250px; font: 900 168px/.98 'DM Sans'; letter-spacing: -.03em; color: #FFF8F4; }
+  #s-feed .lines div { transform-origin: left center; }
+  #s-feed .lines .dark { color: #1B2430; }
+  #s-feed img { position: absolute; right: 30px; top: 40px; width: 1000px; height: 1000px; }
+
+  /* 7 · record */
+  #s-record .mic-wrap { position: absolute; left: 0; right: 0; top: 300px; display: flex; justify-content: center; align-items: center; gap: 50px; }
+  #s-record .mic { width: 170px; height: 170px; border-radius: 50%; background: #C45C3E; display: grid; place-items: center; box-shadow: 0 9px 0 #9A3F28; }
+  #s-record .mic svg { width: 76px; height: 76px; }
+  #s-record .bars { width: 520px; height: 160px; }
+  #s-record .q { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font: 900 110px/1.05 'DM Sans'; letter-spacing: -.02em; }
+  #s-record .shot { position: absolute; inset: 0; transform-origin: 960px 520px; }
+  #s-record .shot img { width: 1920px; height: 1080px; display: block; }
+
+  /* 8 · ai */
+  #s-ai .left { position: absolute; left: 130px; top: 250px; width: 820px; }
+  #s-ai h2 { font: 900 150px/1 'DM Sans'; letter-spacing: -.03em; margin: 0 0 34px; }
+  #s-ai .sub { font: 500 42px/1.35 'DM Sans'; color: #A5B2C6; }
+  #s-ai .tf { display: flex; align-items: center; gap: 18px; margin-top: 44px; font: 700 34px 'DM Sans'; color: #EAF0FA; }
+  #s-ai .tf img { width: 64px; height: 64px; }
+  .ai-card {
+    position: absolute; right: 130px; top: 200px; width: 760px; padding: 44px 48px; border-radius: 33px;
+    background: rgb(24 33 58 / 92%); border: 2px solid rgb(255 255 255 / 14%); box-shadow: 0 10px 0 rgb(0 0 0 / 35%), 0 30px 60px rgb(0 0 0 / 30%);
+  }
+  .ai-card .head { display: flex; align-items: center; gap: 20px; font: 700 36px 'DM Sans'; margin-bottom: 30px; }
+  .ai-card .head svg { width: 300px; height: 60px; }
+  .ai-row { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 24px; margin: 22px 0; font: 600 36px 'DM Sans'; }
+  .ai-row .track { height: 30px; border-radius: 15px; background: rgb(255 255 255 / 10%); overflow: hidden; }
+  .ai-row .fillbar { height: 100%; width: 0; border-radius: 15px; background: #5A6774; }
+  .ai-row.top .fillbar { background: linear-gradient(90deg, #C45C3E, #F0A58A); }
+  .ai-chip {
+    display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; padding: 16px 30px; border-radius: 999px;
+    background: #C45C3E; color: #FFF8F4; font: 700 34px 'DM Sans'; box-shadow: 0 6px 0 #9A3F28;
+  }
+
+  /* 9 · live */
+  #s-live .zoomer { position: absolute; inset: 0; transform-origin: 1421px 414px; }
+  #s-live .zoomer img { width: 1920px; height: 1080px; display: block; }
+  #s-live .dropper { position: absolute; left: 1421px; top: 414px; width: 0; height: 0; }
+  #s-live .dropper svg { position: absolute; left: -45px; top: -110px; width: 90px; height: 110px; overflow: visible; }
+  .toast {
+    position: absolute; left: 50%; bottom: 90px; transform-origin: center; white-space: nowrap;
+    padding: 26px 52px; border-radius: 999px; background: #FFF8F4; color: #1B2430; font: 600 54px 'DM Sans';
+    box-shadow: 0 8px 0 rgb(0 0 0 / 10%), 0 30px 60px rgb(0 0 0 / 25%);
+  }
+  .toast b { color: #C45C3E; font-weight: 900; }
+  .lvl {
+    position: absolute; right: 90px; top: 150px; width: 300px; height: 300px; border-radius: 50%;
+    background: #1B2430; color: #FFF8F4; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font: 900 120px/1 'DM Sans'; box-shadow: 0 10px 0 rgb(0 0 0 / 30%);
+  }
+  .lvl small { font: 700 34px 'DM Sans'; color: #F0A58A; letter-spacing: .1em; }
+
+  /* 10 · friends */
+  #s-friends h2 { position: absolute; left: 0; right: 0; top: 110px; margin: 0; text-align: center; font: 900 130px/1 'DM Sans'; letter-spacing: -.03em; color: #1B2430; }
+  #s-friends h2 span { color: #C45C3E; }
+  #s-friends .stage-row { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; display: flex; justify-content: center; align-items: flex-end; gap: 0; }
+  #s-friends .slot { position: relative; width: 250px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  #s-friends .block { width: 250px; }
+  .bubble {
+    position: absolute; padding: 14px 28px; border-radius: 999px; font: 700 34px 'DM Sans'; white-space: nowrap;
+    background: #1B2430; color: #FFF8F4; box-shadow: 0 6px 0 rgb(0 0 0 / 15%);
+  }
+  .heart { position: absolute; font: 900 64px 'DM Sans'; color: #C45C3E; }
+
+  /* 11 · end */
+  #s-end .lockup { display: flex; align-items: center; gap: 30px; }
+  #s-end .pin { width: 170px; height: 170px; overflow: visible; }
+  #s-end .word { font: 900 230px/1 'DM Sans'; letter-spacing: -.03em; color: #FFF8F4; }
+  #s-end .tag { font: 700 70px 'DM Sans'; color: #1B2430; margin-top: 30px; }
+  #s-end .url { margin-top: 50px; padding: 20px 50px; border-radius: 999px; background: #FFF8F4; color: #C45C3E; font: 700 48px 'DM Sans'; box-shadow: 0 7px 0 #9A3F28; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 50; }
+
+  #hint {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 99; font: 600 18px 'DM Sans', sans-serif;
+    color: #EAF0FA; background: rgb(0 0 0 / 60%); padding: 8px 18px; border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+<div id="film">
+
+  <section class="scene sky" id="s-open">
+    <svg class="stars"></svg>
+    <div class="fill center">
+      <h1><span>Every</span> <span>place</span> <span>has</span> <span>a</span> <span class="accent">sound.</span></h1>
+      <svg class="wave" viewBox="0 0 1500 240"></svg>
+    </div>
+  </section>
+
+  <section class="scene navy" id="s-loud">
+    <div class="rows"></div>
+  </section>
+
+  <section class="scene sky" id="s-logo">
+    <svg class="stars"></svg>
+    <div class="lockup">
+      <svg class="pin" viewBox="-50 -50 100 100"></svg>
+      <div class="word"><span>T</span><span>O</span><span>O</span><span>N</span><span>E</span><span>S</span></div>
+    </div>
+    <div class="tag">The world, out loud.</div>
+    <div class="crew">
+      <svg class="toonie" data-color="moss" data-w="230" data-h="150" data-face="happy"></svg>
+      <svg class="toonie" data-color="ima" data-w="130" data-h="190"></svg>
+      <svg class="toonie" data-color="pip" data-w="130" data-h="180" data-face="oh"></svg>
+      <svg class="toonie" data-color="tomo" data-w="190" data-h="300" data-face="happy"></svg>
+      <svg class="toonie" data-color="sol" data-w="150" data-h="190"></svg>
+      <svg class="toonie" data-color="ned" data-w="130" data-h="130" data-face="happy"></svg>
+    </div>
+  </section>
+
+  <section class="scene" id="s-landing">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><div class="url">toones.vercel.app</div></div>
+      <img src="assets/app-landing.png" alt="">
+      <div class="click-ring"></div>
+      <svg class="cursor" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#1B2430" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <section class="scene" id="s-pins">
+    <div class="zoomer">
+      <img src="assets/app-globe.jpg" alt="">
+      <svg viewBox="0 0 1920 1080"></svg>
+    </div>
+    <div class="label-block"><div>EVERY PIN</div><div class="accent">IS A SOUND.</div></div>
+    <div class="player">
+      <div class="btn"></div>
+      <div class="meta"><b>Waterfall in the Toyama hills</b><small>Toyama, Japan</small></div>
+      <svg viewBox="0 0 400 70"></svg>
+    </div>
+  </section>
+
+  <section class="scene terra" id="s-feed">
+    <img src="assets/feed-phones.jpg" alt="">
+    <div class="lines"><div>A FEED</div><div>YOU</div><div class="dark">LISTEN TO.</div></div>
+  </section>
+
+  <section class="scene navy" id="s-record">
+    <div class="part-a fill">
+      <div class="mic-wrap">
+        <svg class="bars left" viewBox="0 0 520 160"></svg>
+        <div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF8F4" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#FFF8F4"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
+        <svg class="bars right" viewBox="0 0 520 160"></svg>
+      </div>
+      <div class="q">Heard something<br><span class="accent">good?</span></div>
+    </div>
+    <div class="part-b fill">
+      <div class="shot"><img src="assets/app-record.jpg" alt=""></div>
+      <div class="label-block">RECORD IT.</div>
+    </div>
+  </section>
+
+  <section class="scene sky" id="s-ai">
+    <svg class="stars"></svg>
+    <div class="left">
+      <h2>AI tags<br><span class="accent">every sound.</span></h2>
+      <div class="sub">It listens on your device and picks from 521 sound types. The audio never leaves your browser.</div>
+      <div class="tf"><img src="../logos/tensorflow.svg" alt="">TensorFlow.js · YAMNet</div>
+    </div>
+    <div class="ai-card">
+      <div class="head">Listening… <svg viewBox="0 0 300 60"></svg></div>
+      <div class="ai-row top"><span>Rain</span><div class="track"><div class="fillbar" data-v=".86"></div></div></div>
+      <div class="ai-row"><span>Water</span><div class="track"><div class="fillbar" data-v=".58"></div></div></div>
+      <div class="ai-row"><span>Vehicle</span><div class="track"><div class="fillbar" data-v=".24"></div></div></div>
+      <div class="ai-row"><span>Speech</span><div class="track"><div class="fillbar" data-v=".1"></div></div></div>
+      <div class="ai-chip">✓ Tagged as Rain</div>
+    </div>
+  </section>
+
+  <section class="scene" id="s-live">
+    <div class="zoomer">
+      <img src="assets/app-globe.jpg" alt="">
+      <div class="dropper"><svg viewBox="-50 -60 100 110"></svg></div>
+    </div>
+    <div class="label-block">IT'S LIVE.</div>
+    <div class="toast">Dropped in Toyama, Japan · <b>+40 XP</b></div>
+    <div class="lvl"><small>LEVEL</small><span>1</span></div>
+  </section>
+
+  <section class="scene cream" id="s-friends">
+    <h2>Bring your <span>friends.</span></h2>
+    <div class="stage-row">
+      <div class="slot"><svg class="toonie" data-color="moss" data-w="170" data-h="110" data-face="happy"></svg><div class="block" style="height:120px;background:#C45C3E"></div></div>
+      <div class="slot"><svg class="toonie" data-color="ima" data-w="110" data-h="160"></svg><div class="block" style="height:170px;background:#1B2430"></div></div>
+      <div class="slot"><svg class="toonie" data-color="sol" data-w="120" data-h="150"></svg><div class="block" style="height:90px;background:#D4A030"></div></div>
+      <div class="slot"><svg class="toonie" data-color="tomo" data-w="140" data-h="200" data-face="happy"></svg><div class="block" style="height:220px;background:#1B2430"></div></div>
+      <div class="slot"><svg class="toonie" data-color="ned" data-w="120" data-h="120" data-face="happy"></svg><div class="block" style="height:140px;background:#C45C3E"></div></div>
+      <div class="slot"><svg class="toonie" data-color="pip" data-w="110" data-h="140" data-face="oh"></svg><div class="block" style="height:100px;background:#2A5F7A"></div></div>
+    </div>
+    <div class="bubble" style="left:380px;top:380px">♥ Like</div>
+    <div class="bubble" style="left:830px;top:300px">Comment</div>
+    <div class="bubble" style="left:1320px;top:360px">+ Follow</div>
+  </section>
+
+  <section class="scene terra" id="s-end">
+    <div class="fill center">
+      <div class="lockup">
+        <svg class="pin" viewBox="-50 -50 100 100"></svg>
+        <div class="word">TOONES</div>
+      </div>
+      <div class="tag">The world, out loud.</div>
+      <div class="url">toones.vercel.app</div>
+    </div>
+  </section>
+
+  <div id="fade"></div>
+</div>
+<div id="hint">Click to play with sound · Space to pause</div>
+<audio id="music" src="assets/midterm-soundtrack.m4a" preload="auto"></audio>
+
+<script src="../toonie.js"></script>
+<script src="trailer.js"></script>
+</body>
+</html>

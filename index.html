@@ -1,13 +1,15 @@
 ﻿<!doctype html>
 <!--
-  HOW TO EDIT (first draft skeleton)
+  HOW TO EDIT
   - Each slide is one <section class="slide"> below, labelled with a comment (1 · TITLE, 2 · HOOK, ...).
   - Change any words between the tags. Keep the tags themselves.
   - class="enter"      : appears when the slide opens.
   - data-step="1", "2" : appears on the 1st, 2nd click. Delete the attribute to show it right away.
   - <svg class="toonie" data-color="moss" ...> draws a character. Colors: moss ima sol tomo ned pip.
   - <div class="logo"><img src="logos/vite.svg"><span>Vite</span></div> shows a tech logo (files in logos/).
-  - Anything in [brackets] is a placeholder to confirm or replace.
+  - <span class="count" data-to="92">0</span> counts up to 92 when the slide opens.
+  - <span class="ph">&lt;placeholder&gt;</span> marks something we still need to fill in.
+  - The trailer lives in video/ (see "Trailer" in README.md to re-render it).
   - Talk length: deck.js top.  Colors and text sizes: top of styles.css.
 -->
 <html lang="en">
@@ -35,7 +37,7 @@
       <svg class="toonie" data-color="moss" data-w="240" data-h="150" data-face="happy"></svg>
       <svg class="toonie" data-color="ima" data-w="140" data-h="200"></svg>
       <svg class="toonie" data-color="tomo" data-w="200" data-h="320" data-face="happy"></svg>
-      <svg class="toonie" data-color="sol" data-w="130" data-h="190" data-face="oh"></svg>
+      <svg class="toonie" data-color="pip" data-w="130" data-h="190" data-face="oh"></svg>
     </div>
   </section>
 
@@ -63,19 +65,19 @@
     <div class="cards four flip">
       <div class="card pre">
         <svg class="toonie" data-color="tomo" data-w="120" data-h="150" data-face="happy"></svg>
-        <h3>Rahul</h3><p class="role">The Captain</p>
+        <h3>Rahul</h3><p class="role">The Captain</p><p class="what">Keeps the ship pointed at the star.</p>
       </div>
       <div class="card pre">
         <svg class="toonie" data-color="ima" data-w="120" data-h="150"></svg>
-        <h3>Binayak</h3><p class="role">The Engine</p>
+        <h3>Binayak</h3><p class="role">The Engine</p><p class="what">Makes sure every voice gets where it's going.</p>
       </div>
       <div class="card pre">
         <svg class="toonie" data-color="moss" data-w="150" data-h="110" data-face="happy"></svg>
-        <h3>Pranish</h3><p class="role">The Mapmaker</p>
+        <h3>Pranish</h3><p class="role">The Mapmaker</p><p class="what">Built the world we spin.</p>
       </div>
       <div class="card pre">
-        <svg class="toonie" data-color="sol" data-w="120" data-h="150" data-face="oh"></svg>
-        <h3>Anuj</h3><p class="role">Mission Control</p>
+        <svg class="toonie" data-color="pip" data-w="120" data-h="150" data-face="oh"></svg>
+        <h3>Anuj</h3><p class="role">Mission Control</p><p class="what">Nothing launches without his go.</p>
       </div>
     </div>
   </section>
@@ -84,20 +86,79 @@
   <section class="slide" id="s-what">
     <h2 class="enter">Record. Pin. Listen.</h2>
     <div class="cards three">
-      <div class="card enter"><svg class="toonie" data-color="tomo" data-w="110" data-h="140" data-face="oh"></svg><h3>Record</h3></div>
-      <div class="card enter"><svg class="toonie" data-color="moss" data-w="150" data-h="100" data-face="happy"></svg><h3>Pin</h3></div>
-      <div class="card enter"><svg class="toonie" data-color="sol" data-w="110" data-h="140" data-face="happy"></svg><h3>Listen</h3></div>
+      <div class="card enter"><svg class="toonie" data-color="tomo" data-w="110" data-h="140" data-face="oh"></svg><h3>Record</h3><p class="what">Up to 60 seconds</p></div>
+      <div class="card enter"><svg class="toonie" data-color="moss" data-w="150" data-h="100" data-face="happy"></svg><h3>Pin</h3><p class="what">Right where you stand</p></div>
+      <div class="card enter"><svg class="toonie" data-color="pip" data-w="110" data-h="140" data-face="happy"></svg><h3>Listen</h3><p class="what">Tap any pin on the globe</p></div>
     </div>
     <div class="banner" data-step="1">Each one is a <b>Toone.</b></div>
   </section>
 
-  <!-- 6 · DEMO -->
-  <section class="slide" id="s-demo">
-    <h2 class="enter">Let's drop a Toone.</h2>
-    <div class="video-slot enter"><div class="play"></div><span>[demo video]</span></div>
+  <!-- 6 · TRAILER -->
+  <section class="slide" id="s-trailer">
+    <h2 class="enter">Toones in 40 seconds.</h2>
+    <div class="video-frame enter">
+      <video class="interactive" src="video/toones-trailer.mp4" poster="video/poster.jpg" preload="auto" playsinline></video>
+    </div>
   </section>
 
-  <!-- 7 · DESIGN -->
+  <!-- 7 · LIVE DEMO -->
+  <section class="slide center" id="s-demo">
+    <div class="play enter"></div>
+    <h2 class="enter">Live demo</h2>
+    <a class="clay-btn enter" href="https://toones.vercel.app" target="_blank" rel="noopener">toones.vercel.app</a>
+    <p class="lede enter"><span class="ph">&lt;placeholder: who drives the demo + what we show&gt;</span></p>
+  </section>
+
+  <!-- 8 · WHAT'S INSIDE -->
+  <section class="slide" id="s-inside">
+    <h2 class="enter">What's inside</h2>
+    <div class="stat-grid">
+      <div class="stat pre"><div class="big"><span class="count" data-to="60">0</span>s</div><div class="lbl">clips, plus up to 3 photos</div></div>
+      <div class="stat pre"><div class="big"><span class="count" data-to="521">0</span></div><div class="lbl">sound types our AI knows</div></div>
+      <div class="stat pre"><div class="big">+<span class="count" data-to="40">0</span></div><div class="lbl">XP for every drop</div></div>
+      <div class="stat pre"><div class="big"><span class="count" data-to="3">0</span></div><div class="lbl">feeds: Nearby, New, Saved</div></div>
+      <div class="stat pre"><div class="big"><span class="count" data-to="4">0</span></div><div class="lbl">globe layers, incl. live daylight</div></div>
+      <div class="stat pre"><div class="big">♥</div><div class="lbl">likes, comments, friends</div></div>
+    </div>
+  </section>
+
+  <!-- 9 · AI TAGGING -->
+  <section class="slide" id="s-ai">
+    <h2 class="enter">AI that listens.</h2>
+    <div class="ai-wrap">
+      <ul class="facts">
+        <li class="enter"><img src="logos/tensorflow.svg" alt="">YAMNet on TensorFlow.js</li>
+        <li class="enter"><span class="dot-i">🔒</span>Runs in your browser. Audio never leaves.</li>
+        <li class="enter"><span class="dot-i">✦</span>Suggests 1 of 521 sound types</li>
+      </ul>
+      <div class="ai-card enter">
+        <div class="ai-head">Listening… <svg viewBox="0 0 300 60"></svg></div>
+        <div class="ai-row top"><span>Rain</span><div class="track"><div class="fillbar" data-v=".86"></div></div></div>
+        <div class="ai-row"><span>Water</span><div class="track"><div class="fillbar" data-v=".58"></div></div></div>
+        <div class="ai-row"><span>Vehicle</span><div class="track"><div class="fillbar" data-v=".24"></div></div></div>
+        <div class="ai-row"><span>Speech</span><div class="track"><div class="fillbar" data-v=".1"></div></div></div>
+        <div class="ai-chip pre">✓ Tagged as Rain</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · GAME -->
+  <section class="slide" id="s-game">
+    <h2 class="enter">It's a game, too.</h2>
+    <div class="xp-row enter">
+      <div class="xp-chip">+40 XP <small>per drop</small></div>
+      <div class="xp-chip">+12 XP <small>per first listen</small></div>
+      <div class="xp-chip">Level up <small>every 100 XP</small></div>
+    </div>
+    <div class="xp-bar enter"><div class="xp-fill"></div><span class="xp-lvl">LV <b>1</b></span></div>
+    <div class="badges">
+      <div class="badge pre"><svg class="toonie" data-color="tomo" data-w="90" data-h="110" data-face="happy"></svg><b>First Drop</b><small>drop 1 Toone</small></div>
+      <div class="badge pre"><svg class="toonie" data-color="moss" data-w="120" data-h="80" data-face="happy"></svg><b>Explorer</b><small>drop in 3 places</small></div>
+      <div class="badge pre"><svg class="toonie" data-color="ima" data-w="90" data-h="110"></svg><b>Listener</b><small>hear 5 Toones</small></div>
+    </div>
+  </section>
+
+  <!-- 11 · DESIGN -->
   <section class="slide" id="s-design">
     <h2 class="enter">A touch of clay.</h2>
     <div class="two-col">
@@ -112,21 +173,22 @@
         <div class="crew-row">
           <svg class="toonie" data-color="moss" data-w="110" data-h="80" data-face="happy" data-label="Moss"></svg>
           <svg class="toonie" data-color="ima" data-w="70" data-h="100" data-label="Ima"></svg>
-          <svg class="toonie" data-color="sol" data-w="70" data-h="95" data-face="oh" data-label="Sol"></svg>
+          <svg class="toonie" data-color="sol" data-w="70" data-h="95" data-label="Sol"></svg>
           <svg class="toonie" data-color="tomo" data-w="90" data-h="140" data-face="happy" data-label="Tomo"></svg>
           <svg class="toonie" data-color="ned" data-w="80" data-h="100" data-label="Ned"></svg>
+          <svg class="toonie" data-color="pip" data-w="70" data-h="90" data-face="oh" data-label="Pip"></svg>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8 · ARCHITECTURE -->
+  <!-- 12 · ARCHITECTURE -->
   <section class="slide" id="s-arch">
     <h2 class="enter">How it fits together.</h2>
     <div class="arch">
       <div class="box enter">
         <h3>Frontend</h3>
-        <div class="logos"><img src="logos/react.svg" alt="React"><img src="logos/vite.svg" alt="Vite"><img src="logos/vercel.svg" alt="Vercel"></div>
+        <div class="logos"><img src="logos/react.svg" alt="React"><img src="logos/vite.svg" alt="Vite"><img src="logos/tensorflow.svg" alt="TensorFlow.js"><img src="logos/vercel.svg" alt="Vercel"></div>
       </div>
       <div class="arrow"></div>
       <div class="box enter">
@@ -139,9 +201,14 @@
         <div class="logos"><img src="logos/mongodb.svg" alt="MongoDB"><img src="logos/mongoose.svg" alt="Mongoose"></div>
       </div>
     </div>
+    <div class="arch-notes">
+      <span class="enter"><b class="count" data-to="23">0</b> API endpoints</span>
+      <span class="enter"><b class="count" data-to="8">0</b> data models</span>
+      <span class="enter">Audio + photos in <b>GridFS</b></span>
+    </div>
   </section>
 
-  <!-- 9 · TECH STACK -->
+  <!-- 13 · TECH STACK -->
   <section class="slide" id="s-stack">
     <h2 class="enter">Built with</h2>
     <div class="logo-grid">
@@ -150,9 +217,11 @@
       <div class="logo pre"><img src="logos/vite.svg" alt=""><span>Vite</span></div>
       <div class="logo pre"><img src="logos/maplibre.svg" alt=""><span>MapLibre</span></div>
       <div class="logo pre"><img src="logos/d3.svg" alt=""><span>D3</span></div>
+      <div class="logo pre"><img src="logos/tensorflow.svg" alt=""><span>TensorFlow.js</span></div>
       <div class="logo pre"><img src="logos/nodedotjs.svg" alt=""><span>Node.js</span></div>
       <div class="logo pre"><img src="logos/express.svg" alt=""><span>Express</span></div>
       <div class="logo pre"><img src="logos/mongodb.svg" alt=""><span>MongoDB</span></div>
+      <div class="logo pre"><img src="logos/mongoose.svg" alt=""><span>Mongoose</span></div>
       <div class="logo pre"><img src="logos/jsonwebtokens.svg" alt=""><span>JWT</span></div>
       <div class="logo pre"><img src="logos/google.svg" alt=""><span>Google Sign-In</span></div>
       <div class="logo pre"><img src="logos/vitest.svg" alt=""><span>Vitest</span></div>
@@ -160,7 +229,21 @@
     </div>
   </section>
 
-  <!-- 10 · TESTING & DEPLOYMENT -->
+  <!-- 14 · SECURITY -->
+  <section class="slide" id="s-security">
+    <h2 class="enter">Pip covers its eyes.<br><span class="accent">So does our server.</span></h2>
+    <div class="sec-grid">
+      <div class="sec pre"><b>bcrypt</b><small>12 rounds, never plain text</small></div>
+      <div class="sec pre"><b>JWT</b><small>sessions expire in 7 days</small></div>
+      <div class="sec pre"><b>Reset = sign-out</b><small>old sessions die on password reset</small></div>
+      <div class="sec pre"><b>Signed media</b><small>audio links expire in 1 hour</small></div>
+      <div class="sec pre"><b>Rate limits</b><small>on login, sign-up, likes, comments…</small></div>
+      <div class="sec pre"><b>Verified email</b><small>or Google sign-in</small></div>
+    </div>
+    <svg class="toonie sec-pip enter" data-color="pip" data-w="150" data-h="170" data-face="happy"></svg>
+  </section>
+
+  <!-- 15 · TESTING & DEPLOYMENT -->
   <section class="slide" id="s-ship">
     <h2 class="enter">From a laptop to the globe.</h2>
     <div class="pipeline">
@@ -168,33 +251,50 @@
       <div class="arrow"></div>
       <div class="pstep enter"><img src="logos/github.svg" alt=""><span>Pull request</span></div>
       <div class="arrow"></div>
-      <div class="pstep enter"><img src="logos/githubactions.svg" alt=""><span>CI tests</span></div>
+      <div class="pstep enter"><img src="logos/githubactions.svg" alt=""><span>Lint + tests</span></div>
       <div class="arrow"></div>
       <div class="pstep enter"><div class="pair"><img src="logos/vercel.svg" alt=""><img src="logos/render.svg" alt=""></div><span>Live</span></div>
     </div>
-  </section>
-
-  <!-- 11 · LESSONS -->
-  <section class="slide" id="s-lessons">
-    <h2 class="enter">What we learned</h2>
-    <div class="cards three">
-      <div class="card enter"><div class="lesson-n">01</div><h3>[Lesson]</h3></div>
-      <div class="card enter"><div class="lesson-n">02</div><h3>[Lesson]</h3></div>
-      <div class="card enter"><div class="lesson-n">03</div><h3>[Lesson]</h3></div>
+    <div class="stats">
+      <div class="stat-card" data-step="1"><div class="big count" data-to="117">0</div><div>automated tests</div></div>
+      <div class="stat-card" data-step="1"><div class="big count" data-to="2">0</div><div>CI pipelines</div></div>
+      <div class="stat-card" data-step="1"><div class="big count" data-to="129">0</div><div>commits</div></div>
+      <div class="stat-card" data-step="1"><div class="big"><span class="ph">&lt;N&gt;</span></div><div>Toones dropped</div></div>
     </div>
   </section>
 
-  <!-- 12 · THANK YOU -->
+  <!-- 16 · LESSONS -->
+  <section class="slide" id="s-lessons">
+    <h2 class="enter">What we learned</h2>
+    <div class="cards three">
+      <div class="card enter"><div class="lesson-n">01</div><h3>One source of truth</h3><p class="what">The feed saved to the cloud, the globe saved locally. They disagreed.</p></div>
+      <div class="card enter"><div class="lesson-n">02</div><h3>Plan for silent failures</h3><p class="what">The globe was a black square with no error. It loaded before it had a size.</p></div>
+      <div class="card enter"><div class="lesson-n">03</div><h3>Throw the first design away</h3><p class="what">Dark, light, photo, wireframe… then the Toonies (thanks, Diglett).</p></div>
+    </div>
+    <p class="lede bottom-note enter"><span class="ph">&lt;placeholder: a lesson from the second half of the semester&gt;</span></p>
+  </section>
+
+  <!-- 17 · WHAT'S NEXT -->
+  <section class="slide" id="s-next">
+    <h2 class="enter">What's next</h2>
+    <div class="cards three">
+      <div class="card enter"><svg class="toonie" data-color="ima" data-w="100" data-h="120"></svg><h3>Real-time drops</h3><p class="what"><span class="ph">&lt;placeholder&gt;</span></p></div>
+      <div class="card enter"><svg class="toonie" data-color="ned" data-w="110" data-h="100" data-face="happy"></svg><h3>Notifications</h3><p class="what">The inbox lives on the device today</p></div>
+      <div class="card enter"><svg class="toonie" data-color="sol" data-w="100" data-h="120" data-face="oh"></svg><h3><span class="ph">&lt;placeholder&gt;</span></h3><p class="what"><span class="ph">&lt;placeholder&gt;</span></p></div>
+    </div>
+  </section>
+
+  <!-- 18 · THANK YOU -->
   <section class="slide center" id="s-end">
     <h2 data-split="words">Every place has a voice.<br><span class="accent">Toones lets you leave yours.</span></h2>
     <a class="clay-btn enter" href="https://toones.vercel.app" target="_blank" rel="noopener">toones.vercel.app</a>
     <div class="end-crew enter">
       <svg class="toonie" data-color="moss" data-w="130" data-h="90" data-face="happy"></svg>
       <svg class="toonie" data-color="ima" data-w="80" data-h="115"></svg>
-      <svg class="toonie" data-color="sol" data-w="80" data-h="110" data-face="oh"></svg>
+      <svg class="toonie" data-color="pip" data-w="80" data-h="110" data-face="oh"></svg>
       <svg class="toonie" data-color="tomo" data-w="110" data-h="170" data-face="happy"></svg>
-      <svg class="toonie" data-color="ned" data-w="90" data-h="115"></svg>
-      <svg class="toonie" data-color="pip" data-w="75" data-h="80" data-face="happy"></svg>
+      <svg class="toonie" data-color="sol" data-w="90" data-h="115"></svg>
+      <svg class="toonie" data-color="ned" data-w="75" data-h="80" data-face="happy"></svg>
     </div>
   </section>
 
@@ -208,6 +308,7 @@
 <script src="vendor/rough.js"></script>
 <script src="vendor/confetti.browser.min.js"></script>
 <script src="vendor/splitting.min.js"></script>
+<script src="toonie.js"></script>
 <script src="deck.js"></script>
 </body>
 </html>

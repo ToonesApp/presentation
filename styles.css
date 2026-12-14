@@ -150,13 +150,20 @@ h3 { font-weight: 700; font-size: var(--big); }
   background: var(--paper); border: 2px solid var(--hair); box-shadow: var(--lip);
 }
 
-/* ---------- 6 · demo ---------- */
-.video-slot {
-  height: 720px; margin-top: 50px; border-radius: var(--r-card); border: 3px dashed var(--hair);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
-  font: 500 var(--small) var(--font); color: var(--muted);
-  background: rgb(0 0 0 / 25%);
+/* ---------- placeholders ---------- */
+.ph {
+  display: inline-block; font: 600 .7em/1.3 var(--mono); color: var(--accent); padding: .15em .5em;
+  border: 2px dashed var(--accent); border-radius: 12px; background: rgb(240 165 138 / 8%);
 }
+
+/* ---------- 6 · trailer, 7 · live demo ---------- */
+.video-frame {
+  width: 1300px; margin: 36px auto 0; border-radius: var(--r-card); overflow: hidden;
+  border: 2px solid var(--hair); box-shadow: var(--lip); background: #000;
+}
+.video-frame video { display: block; width: 100%; aspect-ratio: 16 / 9; cursor: pointer; }
+#s-demo .play { margin-bottom: 40px; }
+#s-demo h2 { font-size: 130px; }
 .play {
   position: relative; width: 150px; height: 150px; border-radius: 50%;
   background: var(--terracotta); box-shadow: 0 8px 0 var(--terracotta-dark);
@@ -174,7 +181,53 @@ h3 { font-weight: 700; font-size: var(--big); }
 /* ---------- 2 · hook ---------- */
 .wave { display: block; width: 1500px; height: 220px; margin-top: 70px; }
 
-/* ---------- 7 · design ---------- */
+/* ---------- 8 · what's inside ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px; }
+.stat {
+  padding: 40px 44px; background: var(--paper); border: 2px solid var(--hair); border-radius: var(--r-card); box-shadow: var(--lip);
+}
+.stat .big { font: 900 120px/1 var(--font); color: var(--accent); }
+.stat .lbl { font: 500 var(--small)/1.3 var(--font); color: var(--muted); margin-top: 14px; }
+
+/* ---------- 9 · AI ---------- */
+.ai-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 80px; }
+.facts { list-style: none; padding: 0; margin: 0; }
+.facts li { display: flex; align-items: center; gap: 26px; margin: 0 0 46px; font: 500 var(--text)/1.25 var(--font); }
+.facts img, .facts .dot-i { flex: none; width: 60px; height: 60px; font-size: 44px; text-align: center; color: var(--accent); }
+.ai-card { padding: 44px 48px; background: var(--paper); border: 2px solid var(--hair); border-radius: var(--r-card); box-shadow: var(--lip); }
+.ai-head { display: flex; align-items: center; gap: 20px; font: 700 36px var(--font); margin-bottom: 26px; }
+.ai-head svg { width: 300px; height: 60px; }
+.ai-row { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 24px; margin: 22px 0; font: 600 36px var(--font); }
+.ai-row .track { height: 30px; border-radius: 15px; background: rgb(255 255 255 / 10%); overflow: hidden; }
+.ai-row .fillbar { height: 100%; width: 0; border-radius: 15px; background: var(--muted); }
+.ai-row.top .fillbar { background: linear-gradient(90deg, var(--terracotta), var(--accent)); }
+.ai-row.top.won span { color: var(--accent); }
+.ai-chip {
+  display: inline-block; margin-top: 24px; padding: 16px 30px; border-radius: 999px;
+  background: var(--terracotta); color: var(--cream); font: 700 34px var(--font); box-shadow: 0 6px 0 var(--terracotta-dark);
+}
+
+/* ---------- 10 · game ---------- */
+.xp-row { display: flex; gap: 30px; margin-top: 56px; }
+.xp-chip {
+  padding: 22px 40px; border-radius: 999px; font: 800 50px var(--font);
+  background: var(--paper); border: 2px solid var(--hair); box-shadow: var(--lip);
+}
+.xp-chip small { font: 500 28px var(--font); color: var(--muted); margin-left: 8px; }
+.xp-bar { position: relative; height: 70px; margin-top: 50px; border-radius: 35px; background: rgb(255 255 255 / 10%); overflow: hidden; }
+.xp-fill { height: 100%; width: 0; border-radius: 35px; background: linear-gradient(90deg, var(--terracotta), var(--accent)); }
+.xp-lvl { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); font: 800 36px var(--font); }
+.xp-lvl b { display: inline-block; }
+.badges { display: flex; gap: 40px; margin-top: 50px; }
+.badge {
+  flex: 1; display: flex; flex-direction: column; align-items: center; padding: 26px 30px 30px;
+  background: var(--paper); border: 2px solid var(--hair); border-radius: var(--r-card); box-shadow: var(--lip);
+}
+.badge .toonie { height: 140px; margin-bottom: 12px; }
+.badge b { font: 800 44px var(--font); }
+.badge small { font: 500 28px var(--font); color: var(--muted); margin-top: 6px; }
+
+/* ---------- 11 · design ---------- */
 .swatches { display: flex; gap: 18px; margin: 10px 0 10px; }
 .swatches span { width: 110px; height: 110px; border-radius: 26px; background: var(--c); border: 2px solid var(--hair); }
 .crew-row { display: flex; align-items: flex-end; justify-content: space-between; padding: 10px 0 30px; }
@@ -185,23 +238,39 @@ h3 { font-weight: 700; font-size: var(--big); }
 .arch { display: flex; align-items: center; gap: 30px; margin-top: 120px; }
 .box { flex: 1; padding: 44px 36px 52px; text-align: center; }
 .logos { display: flex; justify-content: center; gap: 40px; margin-top: 40px; }
-.logos img { width: 96px; height: 96px; }
+.logos img { width: 90px; height: 90px; }
+.logos { gap: 30px; }
+.arch-notes { display: flex; justify-content: center; gap: 70px; margin-top: 80px; font: 500 var(--text) var(--font); color: var(--muted); }
+.arch-notes b { color: var(--ink); font-weight: 800; }
 
-/* ---------- 9 · stack ---------- */
-.logo-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 36px; margin-top: 70px; }
+/* ---------- 13 · stack ---------- */
+.logo-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 30px; margin-top: 70px; }
 .logo {
   display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 36px 10px 28px;
   background: var(--paper); border: 2px solid var(--hair); border-radius: var(--r-card); box-shadow: var(--lip);
   font: 600 26px var(--font); color: var(--muted); text-align: center;
 }
-.logo img { width: 110px; height: 110px; transition: scale .25s, rotate .25s; animation: float 3.2s ease-in-out infinite; }
+.logo img { width: 100px; height: 100px; transition: scale .25s, rotate .25s; animation: float 3.2s ease-in-out infinite; }
 .logo:nth-child(odd) img { animation-delay: -1.6s; }
 .logo:nth-child(3n) img { animation-delay: -.8s; }
 .logo:hover img { scale: 1.18; rotate: -10deg; }
 @keyframes float { 50% { translate: 0 -8px; } }
 
-/* ---------- 10 · ship ---------- */
-.pipeline { display: flex; align-items: center; gap: 30px; margin-top: 140px; }
+/* ---------- 14 · security ---------- */
+#s-security h2 { font-size: 80px; }
+.sec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; width: 1420px; margin-top: 56px; }
+.sec {
+  padding: 30px 36px; background: var(--paper); border: 2px solid var(--hair); border-radius: var(--r-card); box-shadow: var(--lip);
+}
+.sec b { display: block; font: 800 46px var(--font); }
+.sec small { display: block; font: 500 28px/1.3 var(--font); color: var(--muted); margin-top: 8px; }
+.sec-pip { position: absolute; right: 110px; bottom: 120px; }
+
+/* ---------- 15 · ship ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; margin-top: 70px; }
+.stat-card { padding: 30px; text-align: center; font: 500 var(--small) var(--font); color: var(--muted); }
+.stat-card .big { font: 900 96px/1 var(--font); color: var(--ink); margin-bottom: 10px; }
+.pipeline { display: flex; align-items: center; gap: 30px; margin-top: 90px; }
 .pstep {
   flex: 1; display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 44px 20px 36px;
   background: var(--paper); border: 2px solid var(--hair); border-radius: var(--r-card); box-shadow: var(--lip);
@@ -215,6 +284,8 @@ h3 { font-weight: 700; font-size: var(--big); }
 
 /* ---------- 11 · lessons ---------- */
 .lesson-n { font: 900 110px/1 var(--font); color: var(--accent); margin-bottom: 16px; }
+#s-lessons .card h3, #s-next .card h3 { font-size: 44px; }
+#s-lessons .bottom-note { bottom: 120px; }
 
 /* ---------- 12 · end ---------- */
 #s-end h2 { font-size: 100px; }
