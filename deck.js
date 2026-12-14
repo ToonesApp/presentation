@@ -2,7 +2,7 @@
 'use strict';
 
 /* ============ EDIT ME ============ */
-const TALK_MINUTES = 15;
+const TALK_MINUTES = 13; // 40 s trailer + ~6 min demo video + the rest
 /* ================================= */
 
 const C = {
@@ -260,39 +260,11 @@ hooks['s-title'] = {
   },
 };
 
-hooks['s-hook'] = {
-  quiet: true,
-  enter(s) {
-    anime({
-      targets: $$('h2 .word', s), opacity: [0, 1], translateY: [40, 0], filter: ['blur(12px)', 'blur(0px)'],
-      delay: anime.stagger(120, { start: 200 }), duration: 900, easing: 'easeOutQuart',
-    });
-    const svg = $('.wave', s);
-    svg.innerHTML = '';
-    const n = 72, bw = 12, gap = 1500 / n;
-    const bars = [...Array(n)].map((_, i) => el('rect', {
-      x: i * gap + (gap - bw) / 2, width: bw, rx: bw / 2, fill: mix(C.terracotta, C.accent, i / n),
-    }, svg));
-    const t0 = performance.now();
-    (function frame(now) {
-      if (!isActive(s)) return;
-      const t = (now - t0) / 1000, ramp = Math.min(1, Math.max(0, (t - 1.2) / 1.2));
-      bars.forEach((b, i) => {
-        const env = Math.sin(Math.PI * i / (n - 1));
-        const v = Math.abs(Math.sin(t * 3.1 + i * 0.37) * Math.sin(t * 1.3 + i * 0.11) + 0.35 * Math.sin(t * 7 + i));
-        const hgt = 8 + 190 * env * v * ramp;
-        b.setAttribute('y', 110 - hgt / 2);
-        b.setAttribute('height', hgt);
-      });
-      requestAnimationFrame(frame);
-    })(t0);
-  },
-};
-
 hooks['s-problem'] = {
   enter(s) { springIn($$('.chip', s), { start: 300, gap: 130 }); },
   step(k, s) {
     if (k === 1) anime({ targets: $$('.chip', s), opacity: 0.3, scale: 0.92, duration: 600, easing: 'easeOutQuad' });
+    if (k === 2) later(() => { const c = center(box($('.banner.second', s))); burst(c.x, c.y, { particleCount: 70, spread: 100 }); }, 300);
   },
 };
 
@@ -310,48 +282,21 @@ hooks['s-team'] = {
   },
 };
 
-hooks['s-what'] = {
+const trailer = $('#s-trailer video');
+const hint = $('#s-trailer .play-hint');
+const playTrailer = () => trailer.play().then(() => { hint.style.display = 'none'; }, () => { hint.style.display = ''; });
+trailer.addEventListener('click', () => (trailer.paused ? playTrailer() : trailer.pause()));
+hint.addEventListener('click', playTrailer);
+trailer.addEventListener('ended', () => { if (isActive($('#s-trailer'))) next(); });
+hooks['s-trailer'] = {
   quiet: true,
   enter(s) {
-    const [rec, pin, lis] = $$('svg.toonie', s);
-    later(() => every(() => { const c = center(box(rec)); ripple(s, c.x, c.y - 20, { color: C.accent, r: 130 }); }, 1600), 900);
-    later(() => dropPin(s, pin), 1300);
-    later(() => every(() => sing(lis), 1100), 1700);
-  },
-  step(k, s) {
-    if (k === 1) later(() => { const c = center(box($('.banner', s))); burst(c.x, c.y, { particleCount: 70, spread: 100 }); }, 300);
-  },
-};
-function dropPin(s, toonie) {
-  const b = box(toonie), svg = fxSvg(s);
-  const x = b.x + b.w / 2, y = b.y + 40;
-  const g = el('g', { transform: `translate(${x},${y})` }, svg);
-  const inner = el('g', {}, g);
-  el('path', { d: 'M0,-46 C26,-46 40,-28 40,-8 C40,18 0,48 0,48 C0,48 -40,18 -40,-8 C-40,-28 -26,-46 0,-46 Z', fill: C.terracotta, transform: 'scale(.7) translate(0,-48)' }, inner);
-  el('circle', { cx: 0, cy: -40, r: 10, fill: C.cream }, inner);
-  anime({
-    targets: inner, translateY: [-500, 0], duration: 1100, easing: 'easeOutBounce',
-    complete: () => {
-      ripple(s, x, b.y + b.h - 4, { color: C.mint, r: 90, rings: 2 });
-      hop(toonie, 20);
-      anime({ targets: inner, translateY: [0, -12], direction: 'alternate', loop: true, duration: 900, easing: 'easeInOutSine' });
-    },
-  });
-}
-
-const trailer = $('#s-trailer video');
-trailer.addEventListener('click', () => (trailer.paused ? trailer.play() : trailer.pause()));
-hooks['s-trailer'] = {
-  enter(s) {
-    anime({ targets: $('.video-frame', s), scale: [0.92, 1], duration: 1200, easing: 'easeOutElastic(1, .6)' });
+    anime({ targets: $('.video-frame', s), scale: [0.94, 1], duration: 1000, easing: 'easeOutElastic(1, .6)' });
     trailer.currentTime = 0;
-    later(() => trailer.play().catch(() => {}), 600);
+    hint.style.display = '';
+    later(playTrailer, 500);
   },
   leave() { trailer.pause(); },
-};
-
-hooks['s-inside'] = {
-  enter(s) { springIn($$('.stat', s), { start: 250, gap: 90 }); },
 };
 
 hooks['s-ai'] = {
@@ -403,42 +348,77 @@ hooks['s-game'] = {
   },
 };
 
+const demo = $('#demo-video');
 hooks['s-demo'] = {
-  enter(s) { anime({ targets: $('.play', s), scale: [0, 1], rotate: [-90, 0], duration: 1100, easing: 'spring(1, 70, 9, 0)' }); },
+  quiet: true,
+  enter(s) {
+    anime({ targets: $('.video-frame', s), scale: [0.95, 1], duration: 900, easing: 'easeOutQuart' });
+    demo.currentTime = 0;
+  },
+  leave() { demo.pause(); },
 };
+demo.addEventListener('error', () => demo.closest('.video-frame').classList.add('missing'));
 
 hooks['s-design'] = {
   quiet: true,
   enter(s) {
-    springIn($$('.swatches span', s), { start: 500, gap: 110 });
-    const crew = $$('svg.toonie', s);
-    later(() => { wave(crew); every(() => wave(crew), 3200); }, 1200);
+    springIn($$('.choice', s), { start: 700, gap: 140 });
+    anime({ targets: $$('.shot', s), translateY: [40, 0], opacity: [0, 1], delay: anime.stagger(180, { start: 150 }), duration: 900, easing: 'easeOutQuart' });
   },
 };
-$('#s-design .clay-btn').addEventListener('click', e => {
-  const c = center(box(e.currentTarget));
-  burst(c.x, c.y, { particleCount: 120, spread: 90 });
-  wave($$('#s-design svg.toonie'), 60);
-});
 
+/* The diagram (diagram.js) reveals box by box on each click; packets then run through it. */
 hooks['s-arch'] = {
-  enter(s) {
-    springIn($$('.logos img', s), { start: 700, gap: 70 });
-    const svg = fxSvg(s), boxes = $$('.box', s);
-    const arrows = $$('.arrow', s).map(a => box(a));
-    later(() => arrows.forEach((a, i) => roughArrow(svg, a.x + 4, a.y + a.h / 2, a.x + a.w - 4, a.y + a.h / 2, { delay: i * 250 })), 900);
-    const packet = (a, back, color, delay) => later(() => {
-      const y = a.y + a.h / 2 + (back ? 30 : -30), [x1, x2] = back ? [a.x + a.w, a.x] : [a.x, a.x + a.w];
-      const d = el('circle', { cx: x1, cy: y, r: 9, fill: color, class: 'glow' }, svg);
-      anime({ targets: d, cx: [x1, x2], opacity: [{ value: 1, duration: 100 }, { value: 0, duration: 200, delay: 450 }], duration: 750, easing: 'easeInOutSine', complete: () => d.remove() });
-    }, delay);
-    const pulse = (b, delay) => later(() => anime({ targets: b, scale: [1, 1.04, 1], duration: 450, easing: 'easeOutQuad' }), delay);
-    const cycle = () => {
-      packet(arrows[0], false, C.accent, 0); pulse(boxes[1], 700);
-      packet(arrows[1], false, C.accent, 800); pulse(boxes[2], 1500);
-      packet(arrows[1], true, C.mint, 1700); packet(arrows[0], true, C.mint, 2400); pulse(boxes[0], 3100);
+  quiet: true,
+  step(k, s) {
+    const svg = $('#d-arch', s);
+    const send = (id, color) => {
+      const ln = $(id, svg);
+      if (!ln || !isActive(s)) return;
+      const x1 = +ln.getAttribute('x1'), x2 = +ln.getAttribute('x2'), y = +ln.getAttribute('y1');
+      const d = el('circle', { cx: x1, cy: y, r: 11, fill: color, class: 'glow' }, svg);
+      anime({ targets: d, cx: [x1, x2], opacity: [{ value: 1, duration: 80 }, { value: 0, duration: 160, delay: 420 }], duration: 660, easing: 'easeInOutSine', complete: () => d.remove() });
     };
-    later(() => { cycle(); every(cycle, 3600); }, 1900);
+    if (k < 2) return;
+    clearTimers();
+    const cycle = () => {
+      send('#w-req', C.accent);
+      if (k >= 4) { later(() => send('#d-req', C.accent), 700); later(() => send('#d-res', C.mint), 1500); }
+      later(() => send('#w-res', C.mint), k >= 4 ? 2300 : 700);
+    };
+    cycle();
+    every(cycle, k >= 4 ? 3600 : 2200);
+  },
+};
+
+hooks['s-code'] = {
+  quiet: true,
+  enter(s) {
+    $$('.tree li', s).forEach(li => { li.style.opacity = 0; });
+    later(() => $$('.tree li', s).forEach((li, i) => later(() => anime({ targets: li, opacity: [0, 1], translateX: [-24, 0], duration: 500, easing: 'easeOutQuart' }), i * 70)), 500);
+  },
+};
+
+hooks['s-schema'] = {
+  quiet: true,
+  step(k, s) { if (k === 2) later(() => ripple(s, 960, 760, { color: C.accent, r: 160, rings: 2 }), 200); },
+};
+
+hooks['s-test'] = {
+  enter(s) { later(() => springIn($$('.gates li', s), { start: 0, gap: 140 }), 900); },
+};
+
+hooks['s-progress'] = {
+  quiet: true,
+  enter(s) {
+    $$('.wk rect', s).forEach(r => { r.setAttribute('height', 0); r.setAttribute('y', r.dataset.y); });
+    $$('.wk text', s).forEach(t => { t.style.opacity = 0; });
+    $$('.wk', s).forEach((g, i) => later(() => {
+      const r = $('rect', g), h = Math.max(+r.dataset.h, 3), y0 = +r.dataset.y;
+      const v = { h: 0 };
+      anime({ targets: v, h, duration: 700, easing: 'easeOutBack', update: () => { r.setAttribute('height', v.h); r.setAttribute('y', y0 - v.h); } });
+      $$('text', g).forEach(t => anime({ targets: t, opacity: [0, 1], duration: 500, delay: 250 }));
+    }, 500 + i * 150));
   },
 };
 
@@ -475,10 +455,6 @@ hooks['s-ship'] = {
     };
     later(() => { run(); every(run, 6000); }, 1400);
   },
-};
-
-hooks['s-security'] = {
-  enter(s) { later(() => dropPin(s, $$('svg.toonie', s)[2]), 1300); },
 };
 
 hooks['s-lessons'] = {
@@ -535,6 +511,9 @@ setInterval(() => {
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key;
+  const vid = $('video[data-space]', slides[cur]);
+  if (vid && k === ' ') { e.preventDefault(); vid.paused ? vid.play() : vid.pause(); return; }
+  if (k === 'p' || k === 'P') { const v = $('video', slides[cur]); if (v) { v.paused ? v.play() : v.pause(); } return; }
   if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(k)) { e.preventDefault(); next(); }
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
   else if (k === 'Home') go(0);
