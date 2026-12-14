@@ -457,27 +457,6 @@ hooks['s-ship'] = {
   },
 };
 
-function dropPin(s, toonie) {
-  const b = box(toonie), svg = fxSvg(s);
-  const x = b.x + b.w / 2, y = b.y + 40;
-  const g = el('g', { transform: `translate(${x},${y})` }, svg);
-  const inner = el('g', {}, g);
-  el('path', { d: 'M0,-46 C26,-46 40,-28 40,-8 C40,18 0,48 0,48 C0,48 -40,18 -40,-8 C-40,-28 -26,-46 0,-46 Z', fill: C.terracotta, transform: 'scale(.7) translate(0,-48)' }, inner);
-  el('circle', { cx: 0, cy: -40, r: 10, fill: C.cream }, inner);
-  anime({
-    targets: inner, translateY: [-500, 0], duration: 1100, easing: 'easeOutBounce',
-    complete: () => {
-      ripple(s, x, b.y + b.h - 4, { color: C.mint, r: 90, rings: 2 });
-      hop(toonie, 20);
-      anime({ targets: inner, translateY: [0, -12], direction: 'alternate', loop: true, duration: 900, easing: 'easeInOutSine' });
-    },
-  });
-}
-
-hooks['s-security'] = {
-  enter(s) { later(() => dropPin(s, $$('svg.toonie', s)[2]), 1300); },
-};
-
 hooks['s-lessons'] = {
   enter(s) { $$('.lesson-n', s).forEach((n, i) => later(() => annotate(n, { type: 'circle', pad: 10 }), 1100 + i * 450)); },
 };
