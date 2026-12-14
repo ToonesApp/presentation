@@ -225,16 +225,22 @@
 
   <!-- 13 · SECURITY -->
   <section class="slide" id="s-security">
-    <h2 class="enter">Pip covers its eyes.<br><span class="accent">So does our server.</span></h2>
-    <div class="sec-grid">
-      <div class="sec pre"><b>bcrypt</b><small>12 rounds, never plain text</small></div>
-      <div class="sec pre"><b>JWT</b><small>sessions expire in 7 days</small></div>
-      <div class="sec pre"><b>Reset = sign-out</b><small>old sessions die on password reset</small></div>
-      <div class="sec pre"><b>Signed media</b><small>audio links expire in 1 hour</small></div>
-      <div class="sec pre"><b>Rate limits</b><small>on login, sign-up, likes, comments…</small></div>
-      <div class="sec pre"><b>Verified email</b><small>or Google sign-in</small></div>
+    <h2 class="enter">Safe by design.</h2>
+    <div class="cards three">
+      <div class="card enter">
+        <svg class="toonie" data-color="tomo" data-w="110" data-h="140" data-face="happy"></svg>
+        <h3>Your account</h3><p class="what">Google sign-in checked on our server</p>
+      </div>
+      <div class="card enter">
+        <svg class="toonie" data-color="ima" data-w="110" data-h="140"></svg>
+        <h3>Your Toones</h3><p class="what">Only you can edit or delete them</p>
+      </div>
+      <div class="card enter">
+        <svg class="toonie" data-color="moss" data-w="150" data-h="100" data-face="happy"></svg>
+        <h3>Your spot</h3><p class="what">Others only see it within 1 km</p>
+      </div>
     </div>
-    <svg class="toonie sec-pip enter" data-color="pip" data-w="150" data-h="170" data-face="happy"></svg>
+    <div class="banner" data-step="1" data-annot="underline" data-annot-target="#no-secrets" data-annot-color="cream">Rate limits, expiring audio links, and <b id="no-secrets">zero leaked secrets.</b></div>
   </section>
 
   <!-- 14 · TESTING & QA -->

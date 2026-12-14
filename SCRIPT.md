@@ -27,7 +27,7 @@ Controls: → / click next · ← back · **Space plays and pauses the demo** ·
 | 10 | Architecture | 1:10 | Click through: browser, the wire (HTTPS + JSON + JWT), API (every request passes CORS, JSON, session check, rate limit, auth), database, then Google, email, and CI around it. |
 | 11 | Code map | 0:40 | Two repos. Frontend by feature, backend by layer: routes, models, middleware, lib. |
 | 12 | Database | 0:55 | Click twice. Eleven collections. `sounds` has a 2dsphere index for map queries; likes, listens, follows and daily scores are unique; notifications and reset links expire on their own. |
-| 13 | Security | 0:40 | bcrypt, JWT, signed media links, rate limits, reset signs out old sessions, verified email or Google. |
+| 13 | Safe by design | 0:40 | Your account (Google sign-in checked on our server), your Toones (only you can edit or delete them), your spot. Click: rate limits and expiring audio links. Also mention bcrypt, JWT sessions, and that a password reset signs out old sessions. |
 | 14 | Testing | 0:50 | 149 tests (124 API, 25 app), 51 documented cases. Five gates in CI. Tests start the real routes with a mocked database. |
 | 15 | Deployment + code management | 0:40 | Branch, pull request, CI, live. Merging to main is the deploy. 188 commits, 49 pull requests, 82 issues, four people. |
 | 16 | Documentation | 0:30 | READMEs, the backend test plan, issues and PRs as the decision log, this site. |
